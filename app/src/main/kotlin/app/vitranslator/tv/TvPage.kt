@@ -108,6 +108,12 @@ class TvPage(
             javaScriptEnabled = true
             domStorageEnabled = true
             cacheMode = WebSettings.LOAD_NO_CACHE
+            // The PC's page drawn at the sizes it asks for: a web view's text otherwise follows the TV's
+            // text size setting and never goes under 8 px — the instruction line's Arabic came out smaller
+            // than on the PC, in a frame still as wide (its frame is sized by the game's line, not the text).
+            textZoom = 100
+            minimumFontSize = 1
+            minimumLogicalFontSize = 1
         }
         w.webViewClient = object : WebViewClient() {
             override fun onReceivedError(view: WebView, req: WebResourceRequest, error: WebResourceError) {
